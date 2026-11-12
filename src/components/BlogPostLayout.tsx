@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Phone, ChevronRight, Calendar } from 'lucide-react'
 import { Header } from '@/components/header'
@@ -36,10 +37,13 @@ export async function BlogPostLayout({ post }: { post: SanityPost }) {
       {/* ════════════════ HERO ═══ */}
       <section className="relative w-full min-h-[320px] flex items-end overflow-hidden bg-[#080808]">
         {post.featuredImageUrl ? (
-          <img
+          <Image
             src={post.featuredImageUrl}
             alt={displayTitle}
-            className="absolute inset-0 w-full h-full object-cover"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
           />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0d0d0d]/60 to-[#080808]" />

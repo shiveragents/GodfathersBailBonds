@@ -5,6 +5,57 @@ import Script from 'next/script'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/#business`,
+  name: "Godfather's Bail Bonds",
+  description:
+    'Fast, professional bail bond services in Houston and Harris County. Open 24/7/365. Licensed bail bondsman — License #74603.',
+  url: SITE_URL,
+  telephone: '+17132243600',
+  image: `${SITE_URL}/images/logo.png`,
+  logo: `${SITE_URL}/images/logo.png`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1112 Wood St',
+    addressLocality: 'Houston',
+    addressRegion: 'TX',
+    postalCode: '77002',
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 29.7604,
+    longitude: -95.3698,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ],
+  priceRange: '$$',
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Cash, Credit Card, Check',
+  areaServed: [
+    { '@type': 'City', name: 'Houston' },
+    { '@type': 'AdministrativeArea', name: 'Harris County' },
+    { '@type': 'AdministrativeArea', name: 'Montgomery County' },
+  ],
+  sameAs: [
+    'https://www.facebook.com/GodfathersBail/',
+    'https://www.linkedin.com/company/godfather-bail-bonds/about/',
+  ],
+  founder: {
+    '@type': 'Person',
+    name: 'Steve Sondag',
+  },
+  foundingDate: '1995',
+}
+
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-5K2DC15V7H'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -26,6 +77,9 @@ export const metadata: Metadata = {
   icons: {
     icon: '/images/logo.png',
     apple: '/images/logo.png',
+  },
+  verification: {
+    google: 'tBIqVGquRJ3HBMowEjIewEPdjqUqJxWowsjNTWQBkVg',
   },
   alternates: {
     canonical: '/',
@@ -77,6 +131,10 @@ export default function RootLayout({
         </Script>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
       </body>
     </html>
   )

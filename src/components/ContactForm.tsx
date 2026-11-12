@@ -1,16 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ?? ''
+
 export function ContactForm() {
   const [fields, setFields] = useState({
     name: '', email: '', phone: '', address: '', message: '',
+    website: '',  // honeypot — never shown to humans
   })
   const [status, setStatus] = useState<Status>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+
+  // Load Cloudflare Turnstile script lazily when this component mounts
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return
+    if (document.querySelector('script[data-cf-turnstile]')) return
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    script.async = true
+    script.defer = true
+    script.dataset.cfTurnstile = 'true'
+    document.head.appendChild(script)
+  }, [])
 
   function update(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setFields(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -21,11 +36,16 @@ export function ContactForm() {
     setStatus('loading')
     setErrorMsg('')
 
+    // Read Turnstile token from the hidden input the widget injects
+    const cfToken = TURNSTILE_SITE_KEY
+      ? (document.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? '')
+      : ''
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({ ...fields, 'cf-turnstile-response': cfToken }),
       })
 
       const data = await res.json()
@@ -65,6 +85,22 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-[#1a1a1a] border border-white/5 rounded-xl p-8 space-y-5">
+
+      {/* Honeypot — hidden from humans, bots fill it and are silently rejected */}
+      <div
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}
+      >
+        <input
+          type="text"
+          name="website"
+          value={fields.website}
+          onChange={update}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label className={labelClass}>Name *</label>
@@ -110,6 +146,15 @@ export function ContactForm() {
           disabled={isLoading}
         />
       </div>
+
+      {/* Cloudflare Turnstile — only renders when NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY is set */}
+      {TURNSTILE_SITE_KEY && (
+        <div
+          className="cf-turnstile"
+          data-sitekey={TURNSTILE_SITE_KEY}
+          data-appearance="interaction-only"
+        />
+      )}
 
       {status === 'error' && (
         <div className="flex items-start gap-2.5 bg-red-950/40 border border-red-800/50 rounded-lg px-4 py-3">

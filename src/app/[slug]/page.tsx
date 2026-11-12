@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAllPostSlugs, getPostBySlug } from '@/lib/sanity'
 import { BlogPostLayout } from '@/components/BlogPostLayout'
+import { SITE_URL } from '@/lib/site'
 
 export const dynamicParams = false
 
@@ -67,5 +68,40 @@ export default async function PostPage({
     notFound()
   }
 
-  return <BlogPostLayout post={post} />
+  const blogPostSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt || '',
+    url: `${SITE_URL}/${slug}/`,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      '@type': 'Organization',
+      name: "Godfather's Bail Bonds",
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: "Godfather's Bail Bonds",
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/logo.png`,
+      },
+    },
+    ...(post.featuredImageUrl
+      ? { image: { '@type': 'ImageObject', url: post.featuredImageUrl } }
+      : {}),
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostSchema) }}
+      />
+      <BlogPostLayout post={post} />
+    </>
+  )
 }

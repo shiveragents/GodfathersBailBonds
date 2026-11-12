@@ -4,7 +4,7 @@ import { ServicePageLayout } from '@/components/ServicePageLayout'
 export const metadata: Metadata = {
   title: { absolute: 'The Bail Bond Process Explained | Godfather\'s Bail Bonds' },
   description:
-    'Step-by-step guide to the bail bond process in Houston and Harris County. From arrest to release — we walk you through exactly what to expect and what to do.',
+    'Step-by-step guide to the bail bond process in Houston and Harris County. From arrest to release — we walk you through exactly what to expect.',
   alternates: { canonical: '/the-bail-bonds-process/' },
   openGraph: { url: '/the-bail-bonds-process/' },
 }

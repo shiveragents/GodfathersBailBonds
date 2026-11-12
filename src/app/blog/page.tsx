@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer'
 import { getAllPosts } from '@/lib/sanity'
 
 export const metadata: Metadata = {
-  title: 'Bail Bond Tips & News Blog',
+  title: "Houston Bail Bond Tips & News | Godfather's Bail Bonds",
   description:
     'Houston bail bond guides, tips, and news from Godfather\'s Bail Bonds. Learn about the bail process, your rights, and what to expect in Harris County.',
   alternates: { canonical: '/blog/' },

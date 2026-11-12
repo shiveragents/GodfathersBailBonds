@@ -8,9 +8,9 @@ import { Footer } from '@/components/footer'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: { absolute: "About Godfather's Bail Bonds | Houston TX Bail Bondsman Since 1995" },
+  title: { absolute: "About Godfather's Bail Bonds | Licensed Houston Bondsman" },
   description:
-    "Meet Steve Sondag, Houston's most trusted bail bondsman since 1995. Fully licensed Texas bail bondsman — License #74603. Serving Harris & Montgomery County 24/7.",
+    "Meet Steve Sondag, Houston's most trusted bail bondsman since 1995. Licensed Texas bondsman, Lic. #74603. Serving Harris & Montgomery County 24/7.",
   alternates: { canonical: '/about-us/' },
   openGraph: { url: '/about-us/' },
 }
