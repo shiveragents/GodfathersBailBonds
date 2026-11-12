@@ -34,7 +34,7 @@ export async function generateMetadata({
   const canonical = `/${slug}/`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
     openGraph: {
