@@ -159,12 +159,12 @@ export function Footer() {
           <p>
             Designed &amp; Developed by{' '}
             <a
-              href="https://hiddenfallsmedia.com"
+              href="https://shiveragents.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#C9A84C] hover:underline"
             >
-              Hidden Falls Media
+              Shiver Agents
             </a>
           </p>
         </div>
